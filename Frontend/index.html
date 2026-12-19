@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusDesk AI</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <h2>CampusDesk AI</h2>
+
+            <p>Dashboard</p>
+            <p>Assignments</p>
+            <p>Attendance</p>
+            <p>Timetable</p>
+            <p>Study Assistant</p>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <h1>Welcome, Lahari!</h1>
+
+            <p>Your student productivity dashboard.</p>
+
+
+            <!-- DASHBOARD CARDS -->
+
+            <div class="cards">
+
+                <div class="card">
+                    <h3>Assignments</h3>
+                    <p>Manage your tasks</p>
+                </div>
+
+                <div class="card">
+                    <h3>Attendance</h3>
+                    <p>Track your attendance</p>
+                </div>
+
+                <div class="card">
+                    <h3>Timetable</h3>
+                    <p>View your classes</p>
+                </div>
+
+            </div>
+
+
+            <!-- DASHBOARD STATISTICS -->
+
+            <h2>My Statistics</h2>
+
+            <div class="stats-container">
+
+                <div class="stat-card">
+                    <h3>Total Assignments</h3>
+                    <h1 id="totalAssignments">0</h1>
+                    <p>All assignments</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Pending Tasks</h3>
+                    <h1 id="completedAssignments">0</h1>
+                    <p>Tasks to complete</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Attendance</h3>
+                    <h1 id="dashboardAttendance">0%</h1>
+                    <p>Attendance overview</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Classes</h3>
+                    <h1 id="totalClasses">0</h1>
+                    <p>Scheduled classes</p>
+                </div>
+
+            </div>
+
+
+            <!-- ASSIGNMENT MANAGER -->
+
+            <h2>My Assignments</h2>
+
+            <div class="assignment-section">
+
+                <input
+                    type="text"
+                    id="assignmentName"
+                    placeholder="Enter assignment name"
+                >
+
+                <label>Due Date:</label>
+
+                <input
+                    type="date"
+                    id="dueDate"
+                >
+
+                <button onclick="addAssignment()">
+                    Add Assignment
+                </button>
+
+                <h3>My Assignment List</h3>
+
+                <!-- ASSIGNMENT FILTERS -->
+
+                <div class="assignment-filters">
+
+                    <button onclick="filterAssignments('all')">
+                        All
+                    </button>
+
+                    <button onclick="filterAssignments('pending')">
+                        Pending
+                    </button>
+
+                    <button onclick="filterAssignments('completed')">
+                        Completed
+                    </button>
+
+                </div>
+
+                <!-- ASSIGNMENT SEARCH -->
+
+                <input
+                    type="text"
+                    id="assignmentSearch"
+                    placeholder="Search assignments..."
+                    oninput="displayAssignments()"
+                >
+
+                <!-- ASSIGNMENT LIST -->
+
+                <ul id="assignmentList"></ul>
+
+            </div>
+
+
+            <!-- ASSIGNMENT PROGRESS -->
+
+            <div class="progress-card">
+
+                <h3>Assignment Progress</h3>
+
+                <p id="progressText">0% Completed</p>
+
+                <div class="progress-bar">
+                    <div id="progressFill"></div>
+                </div>
+
+            </div>
+
+
+            <!-- ATTENDANCE MANAGER -->
+
+            <h2>My Attendance</h2>
+
+            <div class="attendance-section">
+
+                <label>Select Date:</label>
+
+                <input
+                    type="date"
+                    id="attendanceDate"
+                >
+
+                <label>Attendance Status:</label>
+
+                <select id="attendanceStatus">
+
+                    <option value="Present">Present</option>
+                    <option value="Absent">Absent</option>
+
+                </select>
+
+                <button onclick="markAttendance()">
+                    Save Attendance
+                </button>
+
+                <h3 id="attendancePercentage">
+                    Attendance: 0%
+                </h3>
+
+                <ul id="attendanceList"></ul>
+
+            </div>
+
+
+            <!-- TIMETABLE MANAGER -->
+
+            <h2>My Weekly Timetable</h2>
+
+            <div class="timetable-section">
+
+                <input
+                    type="text"
+                    id="subjectName"
+                    placeholder="Enter subject name"
+                >
+
+                <select id="classDay">
+
+                    <option value="">Select Day</option>
+                    <option value="Monday">Monday</option>
+                    <option value="Tuesday">Tuesday</option>
+                    <option value="Wednesday">Wednesday</option>
+                    <option value="Thursday">Thursday</option>
+                    <option value="Friday">Friday</option>
+                    <option value="Saturday">Saturday</option>
+
+                </select>
+
+                <label>Start Time:</label>
+
+                <input
+                    type="time"
+                    id="startTime"
+                >
+
+                <label>End Time:</label>
+
+                <input
+                    type="time"
+                    id="endTime"
+                >
+
+                <button onclick="addClass()">
+                    Add Class
+                </button>
+
+                <h3>My Class Schedule</h3>
+
+                <ul id="timetableList"></ul>
+
+            </div>
+
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT CONNECTION -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
